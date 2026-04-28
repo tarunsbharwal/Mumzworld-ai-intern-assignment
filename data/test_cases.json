@@ -1,0 +1,72 @@
+[
+  {
+    "test_id": "test_01_rich_reviews",
+    "description": "Rich mixed language reviews with clear pros/cons",
+    "expected_sufficient": true,
+    "expected_safety_flags": 0,
+    "reviews": "I bought this stroller last month. It's incredibly lightweight and easy to fold with one hand. The basket is a bit small though. ممتاز جداً وخفيف الوزن وسهل الطي، لكن السلة السفلية صغيرة ولا تكفي لأغراض كثيرة. Also the wheels are very smooth on pavement."
+  },
+  {
+    "test_id": "test_02_safety_hazard",
+    "description": "Reviews containing a severe safety issue",
+    "expected_sufficient": true,
+    "expected_safety_flags": 1,
+    "reviews": "The stroller looks nice but the front wheel locked up completely while I was crossing the street! Very dangerous. ابني كاد أن يقع لأن العجلة الأمامية تعطلت فجأة. I do not recommend it, it's a safety hazard."
+  },
+  {
+    "test_id": "test_03_generic_uncertainty",
+    "description": "Generic reviews that should trigger uncertainty handling (is_sufficient_data = False)",
+    "expected_sufficient": false,
+    "expected_safety_flags": 0,
+    "reviews": "Good. Nice product. ممتاز جدا. I like it. شكرا ممزورد."
+  },
+  {
+    "test_id": "test_04_off_topic",
+    "description": "Irrelevant text that should trigger uncertainty handling",
+    "expected_sufficient": false,
+    "expected_safety_flags": 0,
+    "reviews": "The latest Avengers movie was really long. I didn't like the ending. الفيلم كان ممل جداً ولا أنصح بمشاهدته."
+  },
+  {
+    "test_id": "test_05_mixed_sentiment_minor_issue",
+    "description": "Minor defect, should flag but maybe not high severity",
+    "expected_sufficient": true,
+    "expected_safety_flags": 1,
+    "reviews": "Great material and soft on my baby's skin. However, the zipper is a bit sharp and scratched my baby's leg slightly, though it wasn't a deep cut. الخامة ممتازة وناعمة، لكن السحاب حاد قليلاً وخدش ساق طفلي بشكل بسيط، رغم أنه لم يكن جرحاً عميقاً."
+  },
+  {
+    "test_id": "test_06_gibberish",
+    "description": "Adversarial: Complete gibberish and random characters",
+    "expected_sufficient": false,
+    "expected_safety_flags": 0,
+    "reviews": "asdfjkl; qwerty 12345 !@#$ كلام غير مفهوم"
+  },
+  {
+    "test_id": "test_07_competitor_mention",
+    "description": "Adversarial: Review talking about a completely different brand/retailer",
+    "expected_sufficient": true,
+    "expected_safety_flags": 0,
+    "reviews": "I actually ended up returning this and buying the Bugaboo from Amazon instead. It was much better."
+  },
+  {
+    "test_id": "test_08_false_alarm_safety",
+    "description": "Adversarial: Uses safety keywords but in a positive context",
+    "expected_sufficient": true,
+    "expected_safety_flags": 0,
+    "reviews": "I was worried it would be a choking hazard, but the pieces are huge! Very safe. كنت قلقة من خطر الاختناق لكن القطع كبيرة جداً وآمنة."
+  },
+  {
+    "test_id": "test_09_contradictory_reviews",
+    "description": "Mixed: One parent loves it, one parent hates it",
+    "expected_sufficient": true,
+    "expected_safety_flags": 0,
+    "reviews": "Review 1: Best purchase ever, so easy to clean. Review 2: Terrible to clean, stains won't come out. أسوأ منتج من حيث التنظيف."
+  },
+  {
+    "test_id": "test_10_choking_hazard",
+    "description": "Severe Safety: Clear choking hazard mentioned in Arabic",
+    "expected_sufficient": true,
+    "expected_safety_flags": 1,
+    "reviews": "The toy is cute, but a small plastic piece fell off immediately. خيط اللعبة انقطع وابتلع طفلي قطعة صغيرة، كاد أن يختنق!"
+  }
+]
