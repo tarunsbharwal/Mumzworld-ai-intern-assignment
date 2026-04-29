@@ -1,5 +1,7 @@
 # Mom's Verdict: Safety-Aware Multilingual Review Synthesizer
 
+**🎬 [Watch the 3-Minute Code Walkthrough on Loom](https://www.loom.com/share/2d0af7d059164cad8ea1fe45e6de002c)**
+
 ## 1. The Problem (And The Novel Twist)
 While standard e-commerce platforms synthesize reviews into simple "Pros and Cons", products for babies and mothers require a higher standard of care: **Safety**.
 
